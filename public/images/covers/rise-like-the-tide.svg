@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3550"/><stop offset="1" stop-color="#2f7aa0"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<path d="M0 520 C100 440 200 600 300 520 S500 440 600 520 V900 H0Z" fill="#f5ebdd" opacity=".35"/><path d="M0 570 C120 500 220 640 320 570 S520 500 600 570 V900 H0Z" fill="#f5ebdd" opacity=".55"/>
+<path d="M0 760 Q150 700 300 740 T600 720 V900 H0Z" fill="#000" opacity=".22"/>
+<rect x="22" y="22" width="556" height="856" rx="6" fill="none" stroke="#f5ebdd" stroke-width="2" opacity=".7"/>
+<text x="300" y="120" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#f5ebdd">Rise Like the</text><text x="300" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#f5ebdd">Tide</text>
+<text x="300" y="815" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#f5ebdd" opacity=".9">STORYNEST ORIGINALS</text>
+<text x="300" y="848" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#f5ebdd" opacity=".7">TEEN STORIES</text>
+</svg>

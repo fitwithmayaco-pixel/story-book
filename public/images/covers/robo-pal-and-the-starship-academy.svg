@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a99"/><stop offset="1" stop-color="#a7c4ec"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<circle cx="300" cy="470" r="90" fill="#fffaf0"/><ellipse cx="300" cy="470" rx="170" ry="34" fill="none" stroke="#fffaf0" stroke-width="10" opacity=".8"/>
+<path d="M0 760 Q150 700 300 740 T600 720 V900 H0Z" fill="#000" opacity=".22"/>
+<rect x="22" y="22" width="556" height="856" rx="6" fill="none" stroke="#fffaf0" stroke-width="2" opacity=".7"/>
+<text x="300" y="120" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#fffaf0">Robo-Pal and the</text><text x="300" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#fffaf0">Starship Academy</text>
+<text x="300" y="815" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#fffaf0" opacity=".9">STORYNEST ORIGINALS</text>
+<text x="300" y="848" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#fffaf0" opacity=".7">YOUNG EXPLORERS</text>
+</svg>

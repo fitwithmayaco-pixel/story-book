@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2933"/><stop offset="1" stop-color="#55657a"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<path d="M140 480 Q300 340 460 480 Q300 620 140 480Z" fill="none" stroke="#e8edf2" stroke-width="10"/><circle cx="300" cy="480" r="50" fill="#e8edf2"/>
+<path d="M0 760 Q150 700 300 740 T600 720 V900 H0Z" fill="#000" opacity=".22"/>
+<rect x="22" y="22" width="556" height="856" rx="6" fill="none" stroke="#e8edf2" stroke-width="2" opacity=".7"/>
+<text x="300" y="120" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#e8edf2">The Girl Who</text><text x="300" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#e8edf2">Wasn’t There</text>
+<text x="300" y="815" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#e8edf2" opacity=".9">STORYNEST ORIGINALS</text>
+<text x="300" y="848" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#e8edf2" opacity=".7">TEEN STORIES</text>
+</svg>

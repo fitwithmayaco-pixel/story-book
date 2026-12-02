@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16352f"/><stop offset="1" stop-color="#3f6b4f"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<rect x="285" y="470" width="30" height="140" fill="#f3d38a" opacity=".9"/><circle cx="300" cy="430" r="110" fill="#f3d38a" opacity=".7"/><circle cx="230" cy="470" r="70" fill="#f3d38a" opacity=".6"/><circle cx="370" cy="470" r="70" fill="#f3d38a" opacity=".6"/>
+<path d="M0 760 Q150 700 300 740 T600 720 V900 H0Z" fill="#000" opacity=".22"/>
+<rect x="22" y="22" width="556" height="856" rx="6" fill="none" stroke="#f3d38a" stroke-width="2" opacity=".7"/>
+<text x="300" y="120" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#f3d38a">The Kind Giant</text><text x="300" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#f3d38a">of Willow Hill</text>
+<text x="300" y="815" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#f3d38a" opacity=".9">STORYNEST ORIGINALS</text>
+<text x="300" y="848" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#f3d38a" opacity=".7">LITTLE READERS</text>
+</svg>

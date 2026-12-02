@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#263653"/>
+  <!-- Three magical stars -->
+  <path d="M32 10L33.8 14.2L38 16L33.8 17.8L32 22L30.2 17.8L26 16L30.2 14.2L32 10Z" fill="#DDAF78"/>
+  <path d="M20 15L21.1 17.5L23.6 18.6L21.1 19.7L20 22.2L18.9 19.7L16.4 18.6L18.9 17.5L20 15Z" fill="#B8A5D6"/>
+  <path d="M44 15L45.1 17.5L47.6 18.6L45.1 19.7L44 22.2L42.9 19.7L40.4 18.6L42.9 17.5L44 15Z" fill="#B8A5D6"/>
+  <!-- Open book -->
+  <path d="M12 28C18 25 26 26 32 30C38 26 46 25 52 28V44C46 41 38 42 32 46C26 42 18 41 12 44V28Z" fill="#F5EBDD" stroke="#DDAF78" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 30V46" stroke="#263653" stroke-width="2"/>
+  <!-- Subtle nest-inspired curve -->
+  <path d="M10 47C17 53 47 53 54 47" stroke="#DDAF78" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M15 51C22 55.5 42 55.5 49 51" stroke="#B8A5D6" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

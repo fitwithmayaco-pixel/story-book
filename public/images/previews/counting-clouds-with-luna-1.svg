@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" width="600" height="850">
+<rect width="600" height="850" fill="#FFFDF8"/><rect x="30" y="30" width="540" height="790" fill="none" stroke="#DDAF78" stroke-width="1.5"/>
+<text x="300" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="5" fill="#B8A5D6">SAMPLE PREVIEW</text>
+<text x="300" y="340" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="42" font-weight="700" fill="#263653">Counting Clouds with</text><text x="300" y="392" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="42" font-weight="700" fill="#263653">Luna</text>
+<text x="300" y="484" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#263653" opacity=".75">Learn Numbers 1 to 10</text>
+<path d="M260 600 l10 20 22 2 -16 15 5 22 -21 -12 -21 12 5 -22 -16 -15 22 -2z" fill="#DDAF78" transform="translate(30 0)"/>
+<text x="300" y="760" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="4" fill="#263653" opacity=".6">STORYNEST BOOKS</text>
+</svg>

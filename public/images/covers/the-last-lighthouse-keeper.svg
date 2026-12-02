@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#3b2a63"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<path d="M270 640 L285 420 H315 L330 640Z" fill="#DDAF78"/><rect x="278" y="390" width="44" height="34" fill="#DDAF78"/><path d="M322 400 L600 330 V470Z" fill="#DDAF78" opacity=".25"/><path d="M278 400 L0 330 V470Z" fill="#DDAF78" opacity=".25"/>
+<path d="M0 760 Q150 700 300 740 T600 720 V900 H0Z" fill="#000" opacity=".22"/>
+<rect x="22" y="22" width="556" height="856" rx="6" fill="none" stroke="#DDAF78" stroke-width="2" opacity=".7"/>
+<text x="300" y="120" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#DDAF78">The Last</text><text x="300" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#DDAF78">Lighthouse</text><text x="300" y="244" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="54" font-weight="700" fill="#DDAF78">Keeper</text>
+<text x="300" y="815" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#DDAF78" opacity=".9">STORYNEST ORIGINALS</text>
+<text x="300" y="848" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#DDAF78" opacity=".7">ADULT LIBRARY</text>
+</svg>

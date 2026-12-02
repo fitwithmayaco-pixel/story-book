@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" fill="none">
+  <path d="M36 8L38.2 13.5L43.7 15.7L38.2 17.9L36 23.4L33.8 17.9L28.3 15.7L33.8 13.5L36 8Z" fill="#DDAF78"/>
+  <path d="M21 15L22.5 18.5L26 20L22.5 21.5L21 25L19.5 21.5L16 20L19.5 18.5L21 15Z" fill="#B8A5D6"/>
+  <path d="M51 15L52.5 18.5L56 20L52.5 21.5L51 25L49.5 21.5L46 20L49.5 18.5L51 15Z" fill="#B8A5D6"/>
+  <path d="M12 29C20 25.5 29 26.5 36 31.5C43 26.5 52 25.5 60 29V48.5C52 45 43 46 36 51C29 46 20 45 12 48.5V29Z" fill="#F5EBDD" stroke="#DDAF78" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M36 31.5V51" stroke="#263653" stroke-width="2"/>
+  <path d="M9 52.5C19 60 53 60 63 52.5" stroke="#DDAF78" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="76" y="38" fill="#F5EBDD" font-family="Georgia, serif" font-size="26" font-weight="700">StoryNest</text>
+  <text x="77" y="55" fill="#DDAF78" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="4.5">BOOKS</text>
+</svg>
