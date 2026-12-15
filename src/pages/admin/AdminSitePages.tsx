@@ -162,6 +162,10 @@ export function AdminSettingsPage() {
   const [annEnabled, setAnnEnabled] = useState(catalog.settings.announcement?.enabled ?? true);
   const [gumroadUrl, setGumroadUrl] = useState(catalog.settings.store?.gumroad_store_url || 'https://storynestbooks.gumroad.com');
   const [supportEmail, setSupportEmail] = useState(catalog.settings.store?.support_email || 'hello@storynestbooks.com');
+  const [socialInstagram, setSocialInstagram] = useState(catalog.settings.store?.social_instagram || 'https://www.instagram.com/storynestbookco');
+  const [socialFacebook, setSocialFacebook] = useState(catalog.settings.store?.social_facebook || 'https://www.facebook.com/storynestbookco');
+  const [socialTiktok, setSocialTiktok] = useState(catalog.settings.store?.social_tiktok || 'https://www.tiktok.com/@storynestbook');
+  const [socialYoutube, setSocialYoutube] = useState(catalog.settings.store?.social_youtube || 'https://www.youtube.com/@StoryNestBook');
   const [msg, setMsg] = useState('');
 
   const handleSave = async (e: FormEvent) => {
@@ -178,6 +182,10 @@ export function AdminSettingsPage() {
           ...catalog.settings.store,
           gumroad_store_url: gumroadUrl,
           support_email: supportEmail,
+          social_instagram: socialInstagram,
+          social_facebook: socialFacebook,
+          social_tiktok: socialTiktok,
+          social_youtube: socialYoutube,
         },
       },
     ]);
@@ -226,6 +234,44 @@ export function AdminSettingsPage() {
             onChange={(e) => setSupportEmail(e.target.value)}
             className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
           />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div>
+            <label className="block text-xs font-semibold text-navy/70 mb-1">Instagram URL</label>
+            <input
+              type="url"
+              value={socialInstagram}
+              onChange={(e) => setSocialInstagram(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-navy/70 mb-1">Facebook URL</label>
+            <input
+              type="url"
+              value={socialFacebook}
+              onChange={(e) => setSocialFacebook(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-navy/70 mb-1">TikTok URL</label>
+            <input
+              type="url"
+              value={socialTiktok}
+              onChange={(e) => setSocialTiktok(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-navy/70 mb-1">YouTube URL</label>
+            <input
+              type="url"
+              value={socialYoutube}
+              onChange={(e) => setSocialYoutube(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
+            />
+          </div>
         </div>
         <button
           type="submit"

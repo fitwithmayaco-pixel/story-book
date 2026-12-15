@@ -1,16 +1,28 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { useAuth } from '../../lib/auth';
 import { useSEO } from '../../lib/seo';
 import { Logo } from '../../components/Logo';
 
 export function LoginPage() {
   useSEO({ title: 'Login' });
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user, loading: authLoading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [err, setErr] = useState('');
+  const [info, setInfo] = useState('');
+  const [unconfirmed, setUnconfirmed] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const from = (location.state as { from?: string } | null)?.from || '/account';
+  if (!authLoading && user) {
+    return <Navigate to={from} replace />;
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -20,10 +32,37 @@ export function LoginPage() {
     }
     setLoading(true);
     setErr('');
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setInfo('');
+    setUnconfirmed(false);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
     setLoading(false);
+    if (error) {
+      if (/email not confirmed/i.test(error.message)) {
+        setUnconfirmed(true);
+        setErr(
+          'Your email is not confirmed yet. Check your inbox/Spam, resend below, or turn OFF "Confirm email" in Supabase Auth settings.',
+        );
+      } else {
+        setErr(error.message);
+      }
+    } else {
+      navigate(from, { replace: true });
+    }
+  };
+
+  const handleResend = async () => {
+    if (!supabase || !email.trim()) return;
+    setErr('');
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: email.trim().toLowerCase(),
+      options: { emailRedirectTo: `${window.location.origin}/account` },
+    });
     if (error) setErr(error.message);
-    else navigate('/account');
+    else setInfo('Confirmation email resent! Check Inbox & Spam.');
   };
 
   return (
@@ -46,15 +85,35 @@ export function LoginPage() {
               Forgot password?
             </Link>
           </div>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
-          />
+          <div className="relative">
+            <input
+              type={showPw ? 'text' : 'password'}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 pl-3.5 pr-10 py-2.5 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPw((v) => !v)}
+              aria-label={showPw ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy cursor-pointer"
+            >
+              {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
-        {err && <p className="text-xs text-rose-600">{err}</p>}
+        {err && <p className="text-xs text-rose-600 font-medium">{err}</p>}
+        {info && <p className="text-xs text-emerald-700 font-medium">{info}</p>}
+        {unconfirmed && (
+          <button
+            type="button"
+            onClick={() => void handleResend()}
+            className="w-full rounded-xl border border-navy/20 bg-cream-light hover:bg-cream text-navy font-semibold py-2.5 text-xs transition cursor-pointer"
+          >
+            Resend Confirmation Email
+          </button>
+        )}
         <button
           type="submit"
           disabled={loading}
@@ -76,13 +135,20 @@ export function LoginPage() {
 export function SignUpPage() {
   useSEO({ title: 'Create Account' });
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [newsletter, setNewsletter] = useState(true);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const [needsConfirm, setNeedsConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  if (!authLoading && user) {
+    return <Navigate to="/account" replace />;
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -90,12 +156,17 @@ export function SignUpPage() {
       setErr('Supabase is not configured in .env yet.');
       return;
     }
+    const cleanEmail = email.trim().toLowerCase();
     setLoading(true);
     setErr('');
+    setMsg('');
+    setNeedsConfirm(false);
+
     const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
+      email: cleanEmail,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/account`,
         data: {
           full_name: fullName.trim(),
           newsletter_opt_in: newsletter,
@@ -103,13 +174,39 @@ export function SignUpPage() {
       },
     });
     setLoading(false);
+
     if (error) {
       setErr(error.message);
-    } else if (data.session) {
-      navigate('/account');
-    } else {
-      setMsg('Account created! Please check your email to confirm your address.');
+      return;
     }
+
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      setErr('An account with this email already exists. Please Sign In or reset your password.');
+      return;
+    }
+
+    if (data.session) {
+      navigate('/account', { replace: true });
+    } else if (data.user) {
+      setNeedsConfirm(true);
+      setMsg(
+        'Account created in Supabase, waiting for email confirmation! Check your inbox/Spam — or turn OFF "Confirm email" in Supabase Auth settings for instant login.',
+      );
+    } else {
+      setErr('Signup could not be completed. Please try again.');
+    }
+  };
+
+  const handleResend = async () => {
+    if (!supabase || !email.trim()) return;
+    setErr('');
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: email.trim().toLowerCase(),
+      options: { emailRedirectTo: `${window.location.origin}/account` },
+    });
+    if (error) setErr(error.message);
+    else setMsg('Confirmation email resent! Check Inbox & Spam (Supabase free tier caps default emails at ~2/hour without custom SMTP).');
   };
 
   return (
@@ -139,14 +236,24 @@ export function SignUpPage() {
           <label className="block text-xs font-semibold text-navy/75 mb-1.5">
             Password (8+ characters, letters &amp; numbers)
           </label>
-          <input
-            type="password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
-          />
+          <div className="relative">
+            <input
+              type={showPw ? 'text' : 'password'}
+              required
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 pl-3.5 pr-10 py-2.5 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPw((v) => !v)}
+              aria-label={showPw ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy cursor-pointer"
+            >
+              {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
         <label className="flex items-center gap-2 text-xs text-navy/75 cursor-pointer">
           <input
@@ -157,8 +264,17 @@ export function SignUpPage() {
           />
           Send me new releases &amp; free story alerts
         </label>
-        {err && <p className="text-xs text-rose-600">{err}</p>}
-        {msg && <p className="text-xs text-emerald-700">{msg}</p>}
+        {err && <p className="text-xs text-rose-600 font-medium">{err}</p>}
+        {msg && <p className="text-xs text-emerald-700 font-medium">{msg}</p>}
+        {needsConfirm && (
+          <button
+            type="button"
+            onClick={() => void handleResend()}
+            className="w-full rounded-xl border border-navy/20 bg-cream-light hover:bg-cream text-navy font-semibold py-2.5 text-xs transition cursor-pointer"
+          >
+            Resend Confirmation Email
+          </button>
+        )}
         <button
           type="submit"
           disabled={loading}
@@ -189,7 +305,8 @@ export function ForgotPasswordPage() {
     if (!supabase) return;
     setLoading(true);
     setErr('');
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    setMsg('');
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
       redirectTo: `${window.location.origin}/reset-password`,
     });
     setLoading(false);
@@ -210,8 +327,8 @@ export function ForgotPasswordPage() {
             className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
           />
         </div>
-        {err && <p className="text-xs text-rose-600">{err}</p>}
-        {msg && <p className="text-xs text-emerald-700">{msg}</p>}
+        {err && <p className="text-xs text-rose-600 font-medium">{err}</p>}
+        {msg && <p className="text-xs text-emerald-700 font-medium">{msg}</p>}
         <button
           type="submit"
           disabled={loading}
@@ -232,6 +349,7 @@ export function ForgotPasswordPage() {
 export function ResetPasswordPage() {
   useSEO({ title: 'Set New Password' });
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
@@ -239,6 +357,7 @@ export function ResetPasswordPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!supabase) return;
+    setErr('');
     const { error } = await supabase.auth.updateUser({ password });
     if (error) setErr(error.message);
     else {
@@ -249,27 +368,40 @@ export function ResetPasswordPage() {
 
   return (
     <AuthShell title="Set New Password" subtitle="Choose a strong new password for your account.">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-navy/75 mb-1.5">New Password</label>
-          <input
-            type="password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
-          />
+      {authLoading ? (
+        <p className="text-xs text-center text-navy/60 py-6">Verifying reset link...</p>
+      ) : !user ? (
+        <div className="text-center space-y-3 py-4">
+          <p className="text-xs text-rose-600">
+            This reset link is invalid or expired. Please request a new password reset link.
+          </p>
+          <Link to="/forgot-password" className="inline-block text-xs font-semibold text-lavender-dark underline">
+            Request New Reset Link
+          </Link>
         </div>
-        {err && <p className="text-xs text-rose-600">{err}</p>}
-        {msg && <p className="text-xs text-emerald-700">{msg}</p>}
-        <button
-          type="submit"
-          className="w-full rounded-xl bg-navy text-cream font-semibold py-3 text-sm cursor-pointer"
-        >
-          Update Password
-        </button>
-      </form>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-navy/75 mb-1.5">New Password</label>
+            <input
+              type="password"
+              required
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          {err && <p className="text-xs text-rose-600 font-medium">{err}</p>}
+          {msg && <p className="text-xs text-emerald-700 font-medium">{msg}</p>}
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-navy text-cream font-semibold py-3 text-sm cursor-pointer"
+          >
+            Update Password
+          </button>
+        </form>
+      )}
     </AuthShell>
   );
 }

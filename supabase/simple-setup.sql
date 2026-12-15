@@ -248,6 +248,8 @@ alter table public.contact_messages enable row level security;
 alter table public.site_settings enable row level security;
 
 create policy "profiles read own" on public.profiles for select using (id = auth.uid() or public.is_admin());
+create policy "profiles insert own" on public.profiles for insert to authenticated
+  with check (id = auth.uid() and role = 'customer');
 create policy "profiles update own" on public.profiles for update
   using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
 

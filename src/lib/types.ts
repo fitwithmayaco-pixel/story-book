@@ -220,6 +220,7 @@ export interface SiteSettings {
     support_email: string;
     ga_measurement_id?: string;
     social_instagram?: string;
+    social_facebook?: string;
     social_tiktok?: string;
     social_pinterest?: string;
     social_youtube?: string;
